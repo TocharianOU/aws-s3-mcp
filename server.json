@@ -1,0 +1,12 @@
+{
+  "name": "aws-s3-mcp",
+  "version": "1.0.1",
+  "description": "AWS S3 MCP Server – bucket inventory, public exposure detection, policy/ACL analysis, sensitive file detection",
+  "transport": ["stdio", "http-streamable"],
+  "tools": [
+    { "name": "list_buckets", "description": "List S3 buckets with optional full security audit (public access, encryption, versioning, logging)" },
+    { "name": "get_bucket_policy", "description": "Analyze bucket policy for public/cross-account access; checks Public Access Block" },
+    { "name": "get_bucket_acl", "description": "Analyze bucket ACL for AllUsers/AuthenticatedUsers grants (public exposure)" },
+    { "name": "list_objects", "description": "List bucket objects and auto-flag sensitive files (.pem, .env, .sql, terraform state, SSH keys, etc.)" }
+  ]
+}

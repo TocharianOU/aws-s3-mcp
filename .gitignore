@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tar.gz
+*.sha256
+*.sha512
+.env
+release-tmp/

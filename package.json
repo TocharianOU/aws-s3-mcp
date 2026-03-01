@@ -1,0 +1,42 @@
+{
+  "name": "@tocharianou/aws-s3-mcp",
+  "description": "AWS S3 MCP Server – bucket inventory, public exposure detection, policy/ACL analysis, and object listing for data exfiltration investigations",
+  "version": "1.0.1",
+  "license": "Apache-2.0",
+  "author": "TocharianOU",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "aws-s3-mcp": "dist/index.js" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TocharianOU/aws-s3-mcp.git"
+  },
+  "keywords": [
+    "aws", "mcp", "mcp-server", "s3", "cloud-security", "data-exfiltration",
+    "dfir", "incident-response", "model-context-protocol", "claude", "anthropic"
+  ],
+  "scripts": {
+    "build": "tsc && shx chmod +x dist/index.js",
+    "prepare": "npm run build",
+    "watch": "tsc --watch",
+    "start": "node dist/index.js",
+    "start:http": "MCP_TRANSPORT=http node dist/index.js",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "release": "./scripts/create-release.sh"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.779.0",
+    "tiktoken": "^1.0.7",
+    "@modelcontextprotocol/sdk": "1.23.0",
+    "@types/express": "^5.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.15",
+    "shx": "0.4.0",
+    "typescript": "^5.8.3"
+  },
+  "engines": { "node": ">=18" }
+}
